@@ -17,6 +17,8 @@ describe("service worker navigation denylist", () => {
       "/admin/api/x",
       "/api/gpt-code/account",
       "/env.js",
+      "/idp/auth/sso",
+      "/idp/",
     ]) {
       expect(denied(path)).toBe(true);
     }
@@ -31,6 +33,7 @@ describe("service worker navigation denylist", () => {
   it("keeps the runtime NetworkOnly list in step", () => {
     expect(NETWORK_ONLY_PREFIXES).toContain("/mtss");
     expect(NETWORK_ONLY_PREFIXES).toContain("/daily-checkin");
+    expect(NETWORK_ONLY_PREFIXES).toContain("/idp");
     expect(NETWORK_ONLY_PREFIXES).toContain("/sso");
     expect(NETWORK_ONLY_PREFIXES).toContain("/api");
   });
