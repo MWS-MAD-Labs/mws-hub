@@ -37,7 +37,10 @@ const CELEBRATION_DISMISSED_KEY = "mws-hub.birthday-celebration.dismissed";
 function celebrationKeyOf(todayBirthdays: HubBirthday[]): string {
   const now = new Date();
   const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const ids = todayBirthdays.map((birthday) => birthday.id).sort().join(",");
+  const ids = todayBirthdays
+    .map((birthday) => birthday.id)
+    .sort()
+    .join(",");
   return `${date}|${ids}`;
 }
 
@@ -96,7 +99,9 @@ function BirthdayAvatar({
 }) {
   return (
     <Avatar className={cn("shrink-0", className)}>
-      <AvatarFallback className={cn("text-[11px] font-semibold", fallbackClassName)}>
+      <AvatarFallback
+        className={cn("text-[11px] font-semibold", fallbackClassName)}
+      >
         {birthday.name.trim().charAt(0)}
       </AvatarFallback>
       {birthday.avatar_url && <AvatarImage src={birthday.avatar_url} alt="" />}
@@ -255,8 +260,7 @@ const BirthdayList = memo(({ className }: BirthdayListProps) => {
                       ? `${todayBirthdays[0].nick_name || todayBirthdays[0].name} & ${todayBirthdays.length - 1} others`
                       : todayBirthdays
                           .map(
-                            (birthday) =>
-                              birthday.nick_name || birthday.name,
+                            (birthday) => birthday.nick_name || birthday.name,
                           )
                           .join(" & ")}
                   </p>
