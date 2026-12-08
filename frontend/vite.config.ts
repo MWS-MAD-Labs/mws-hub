@@ -3,7 +3,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { NAVIGATION_DENYLIST, NETWORK_ONLY_PREFIXES } from "./pwa-routes";
+import { NAVIGATION_DENYLIST, NETWORK_ONLY_PATTERN } from "./pwa-routes";
 
 // The Hub backend. One place, so the proxy cannot point at another app.
 const API_TARGET = process.env.VITE_API_PROXY_TARGET || "http://localhost:4001";
@@ -34,27 +34,28 @@ export default defineConfig({
         theme_color: "#fcfafb",
         background_color: "#fcfafb",
         categories: ["education", "productivity"],
+        // TEMPORARY staging update test. Restore the mws-hub-v2 icon paths before merging this branch to master.
         icons: [
           {
-            src: "/mws-hub-v2-192x192.png",
+            src: "/pwa-update-test-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/mws-hub-v2-512x512.png",
+            src: "/pwa-update-test-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/mws-hub-v2-maskable-192x192.png",
+            src: "/pwa-update-test-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/mws-hub-v2-maskable-512x512.png",
+            src: "/pwa-update-test-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -63,13 +64,14 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp}"],
-        globIgnores: ["**/env.js"],
+        // env.js is runtime configuration. sw.js is a one-time migration worker for installations made before the
+        // Hub worker was renamed; neither belongs in the current worker's precache.
+        globIgnores: ["**/env.js", "**/sw.js"],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: NAVIGATION_DENYLIST,
         runtimeCaching: [
           {
-            urlPattern: ({ url }) =>
-              NETWORK_ONLY_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)),
+            urlPattern: NETWORK_ONLY_PATTERN,
             handler: "NetworkOnly",
             method: "GET",
           },

@@ -69,6 +69,10 @@ jobs:
       - name: Build FE
         run: bun run build
 
+      # The PWA tests inspect the generated service worker, so they deliberately run after the production build.
+      - name: Test FE
+        run: bun test
+
   sync-permissions-staging:
     name: Send Permission List To Central (Staging)
     needs: [test-be, test-fe]
