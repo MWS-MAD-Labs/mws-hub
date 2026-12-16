@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-import Crest from "@/assets/hub-crest.webp";
-import LoginBackground from "@/assets/login-background.png";
+import LoginBackground from "@/mobile/Assets/image.png";
 import { GoogleLoginButton } from "@/features/auth/components/GoogleLoginButton";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { isServerPath, sanitizeRedirectPath } from "@/lib/redirect-path";
@@ -111,11 +110,20 @@ export default function LoginPage() {
         className="absolute inset-[-4px] -z-10 scale-[1.02] bg-cover bg-center bg-no-repeat blur-[3px]"
         style={{ backgroundImage: `url(${LoginBackground})` }}
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/20 via-black/35 to-black/55" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-black/20 via-black/35 to-black/55"
+      />
 
       <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-card/95 p-7 shadow-2xl shadow-black/30 backdrop-blur-md">
         <div className="mb-7 flex flex-col items-center text-center">
-          <img src={Crest} alt="" width={72} height={72} className="mb-4 h-[72px] w-[72px] drop-shadow-md" />
+          <img
+            src="/mws-hub-v2-192x192.png"
+            alt=""
+            width={72}
+            height={72}
+            className="mb-4 h-[72px] w-[72px] drop-shadow-md"
+          />
           <h1 className="text-xl font-semibold tracking-tight">MWS Hub</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Sign in with your MWS Google account
@@ -138,7 +146,9 @@ export default function LoginPage() {
         )}
       </div>
 
-      <p className="mt-6 text-xs font-medium text-white/90 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">Millennia World School</p>
+      <p className="mt-6 text-xs font-medium text-white/90 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
+        Millennia World School
+      </p>
     </main>
   );
 }

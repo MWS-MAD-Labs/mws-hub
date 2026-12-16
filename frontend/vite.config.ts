@@ -3,7 +3,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { NAVIGATION_DENYLIST, NETWORK_ONLY_PREFIXES } from "./pwa-routes";
+import { NAVIGATION_DENYLIST, NETWORK_ONLY_PATTERN } from "./pwa-routes";
 
 // The Hub backend. One place, so the proxy cannot point at another app.
 const API_TARGET = process.env.VITE_API_PROXY_TARGET || "http://localhost:4001";
@@ -14,11 +14,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      // Not sw.js: Cloudflare kept an old copy of /sw.js for hours. A new name is always fetched from the server.
       filename: "hub-sw.js",
-      // The plugin disables its service worker during `vite dev` by default.
-      // Enable it so localhost can satisfy Chrome's PWA installability checks
-      // and emit `beforeinstallprompt` for the custom Install App button.
       devOptions: {
         enabled: true,
         type: "module",
@@ -38,31 +34,27 @@ export default defineConfig({
         theme_color: "#fcfafb",
         background_color: "#fcfafb",
         categories: ["education", "productivity"],
-        // "any" and "maskable" are separate files on purpose: the rounded
-        // "any" icon gets cropped badly when a launcher applies its own mask,
-        // so the maskable ones are full-bleed with the logo inside the 80%
-        // safe zone. All are generated from icon-source/PWA-New.png.
         icons: [
           {
-            src: "/pwa-192x192.png",
+            src: "/mws-hub-v2-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-512x512.png",
+            src: "/mws-hub-v2-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-maskable-192x192.png",
+            src: "/mws-hub-v2-maskable-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/pwa-maskable-512x512.png",
+            src: "/mws-hub-v2-maskable-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -71,13 +63,14 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp}"],
-        globIgnores: ["**/env.js"],
+        // env.js is runtime configuration. sw.js is a one-time migration worker for installations made before the
+        // Hub worker was renamed; neither belongs in the current worker's precache.
+        globIgnores: ["**/env.js", "**/sw.js"],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: NAVIGATION_DENYLIST,
         runtimeCaching: [
           {
-            urlPattern: ({ url }) =>
-              NETWORK_ONLY_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)),
+            urlPattern: NETWORK_ONLY_PATTERN,
             handler: "NetworkOnly",
             method: "GET",
           },
@@ -94,13 +87,7 @@ export default defineConfig({
     port: 5175,
     // A taken port stops the start. Moving to another port would put the Hub where another app is expected.
     strictPort: true,
-    // Vite's own CORS answers preflights before the proxy, without Access-Control-Allow-Credentials, so the apps'
-    // credentialed POST /auth/refresh failed in dev. Off, the backend answers CORS here the same as behind nginx.
     cors: false,
-    // Dev proxies the same prefixes nginx proxies in production, so both
-    // run on one origin. Without this the session cookie (SameSite=Strict)
-    // would behave differently here than in production - exactly the class
-    // of bug that only shows up after deploy.
     proxy: {
       "/auth": { target: API_TARGET, changeOrigin: true },
       "/apps": { target: API_TARGET, changeOrigin: true },
