@@ -35,7 +35,7 @@ describe("service worker caching", () => {
     expect(migrationWorker).toContain("client.navigate(client.url)");
   });
 
-  it("uses the production icon URLs while retaining the temporary test icons", () => {
+  it("uses production icon URLs and keeps every referenced icon available", () => {
     const config = read("vite.config.ts");
     const html = read("index.html");
     const productionIcons = [
@@ -45,17 +45,7 @@ describe("service worker caching", () => {
       "mws-hub-v2-maskable-512x512.png",
       "mws-hub-v2-apple-touch-icon.png",
     ];
-    const testIcons = [
-      "pwa-update-test-192x192.png",
-      "pwa-update-test-512x512.png",
-      "pwa-update-test-apple-touch-icon.png",
-    ];
-
     for (const icon of productionIcons) {
-      expect(existsSync(join(import.meta.dir, "..", "public", icon))).toBe(true);
-    }
-
-    for (const icon of testIcons) {
       expect(existsSync(join(import.meta.dir, "..", "public", icon))).toBe(true);
     }
 
