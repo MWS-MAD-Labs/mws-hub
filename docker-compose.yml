@@ -92,6 +92,7 @@ services:
     environment:
       HUB_API_BASE_URL: ""
       VITE_HUB_API_BASE_URL: ""
+      IDP_GATEWAY_ALIAS: ${IDP_GATEWAY_ALIAS:-mws-idp-stg-fe}
 
     # Deliberately does NOT depend on backend. Nginx proxies the API through a
     # variable (`set $hub_api backend:4001`) with a resolver, so it resolves the

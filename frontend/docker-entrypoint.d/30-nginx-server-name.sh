@@ -14,6 +14,15 @@ conf=/etc/nginx/conf.d/default.conf
 
 cp "$template" "$conf"
 
+idp_gateway_alias="${IDP_GATEWAY_ALIAS:-mws-idp-stg-fe}"
+case "$idp_gateway_alias" in
+  *[!a-zA-Z0-9_.-]*|'')
+    echo "Invalid IDP_GATEWAY_ALIAS: $idp_gateway_alias" >&2
+    exit 1
+    ;;
+esac
+sed -i "s/__IDP_GATEWAY_ALIAS__/$idp_gateway_alias/g" "$conf"
+
 runtime_host="$(printf '%s' "${HUB_PUBLIC_URL:-}" | sed -E 's#^[a-zA-Z]+://##; s#[:/].*##')"
 default_hosts="hub.millenniaws.sch.id app.mws.web.id localhost"
 
