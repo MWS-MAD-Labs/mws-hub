@@ -14,7 +14,7 @@ conf=/etc/nginx/conf.d/default.conf
 
 cp "$template" "$conf"
 
-idp_gateway_alias="${IDP_GATEWAY_ALIAS:-mws-idp-stg-fe}"
+idp_gateway_alias="${IDP_GATEWAY_ALIAS:-mws-idp-fe}"
 case "$idp_gateway_alias" in
   *[!a-zA-Z0-9_.-]*|'')
     echo "Invalid IDP_GATEWAY_ALIAS: $idp_gateway_alias" >&2
