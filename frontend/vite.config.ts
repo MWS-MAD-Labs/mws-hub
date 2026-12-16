@@ -34,28 +34,27 @@ export default defineConfig({
         theme_color: "#fcfafb",
         background_color: "#fcfafb",
         categories: ["education", "productivity"],
-        // TEMPORARY staging update test. Restore the mws-hub-v2 icon paths before merging this branch to master.
         icons: [
           {
-            src: "/pwa-update-test-192x192.png",
+            src: "/mws-hub-v2-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-update-test-512x512.png",
+            src: "/mws-hub-v2-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-update-test-192x192.png",
+            src: "/mws-hub-v2-maskable-192x192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/pwa-update-test-512x512.png",
+            src: "/mws-hub-v2-maskable-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
