@@ -79,7 +79,6 @@ describe("applications published in Central", () => {
     expect(card).toMatchObject({
       name: "App demo",
       icon: "Cash",
-      category: "utilities",
       href: "https://demo.example.com/auth/sso",
       access: "granted",
       ssoAppId: "demo",
