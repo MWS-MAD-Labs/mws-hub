@@ -73,11 +73,14 @@ afterEach(() => {
   mock.restore();
 });
 
-function employee(overrides: Partial<HubUser & { source: "employee" }> = {}): HubUser {
+function employee(
+  personId: string,
+  overrides: Partial<HubUser & { source: "employee" }> = {},
+): HubUser {
   return {
     source: "employee",
     id: "emp-1",
-    person_id: "person-1",
+    person_id: personId,
     employee_id: "E001",
     full_name: "Test Employee",
     nick_name: null,
@@ -94,10 +97,10 @@ function employee(overrides: Partial<HubUser & { source: "employee" }> = {}): Hu
   } as HubUser;
 }
 
-function withRole(permissions: string[]) {
+function withRole(personId: string, permissions: string[]) {
   spyOn(centralClient, "lookupApplicationEntitlement").mockResolvedValue({
     id: "group:rule-1",
-    person_id: "person-1",
+    person_id: personId,
     application_id: "hub",
     organization_id: "org-1",
     role: "ROLE",
@@ -127,9 +130,10 @@ async function openDashboard(user: HubUser) {
 
 describe("adminRoute", () => {
   it("admits someone whose role carries hub.admin and returns the simple dashboard message", async () => {
+    const personId = "admin-route-admin-person";
     process.env.HUB_CENTRAL_ACCESS_MODE = "enforce";
-    withRole(["hub.use", "hub.admin"]);
-    const res = await openDashboard(employee());
+    withRole(personId, ["hub.use", "hub.admin"]);
+    const res = await openDashboard(employee(personId));
 
     expect(res.status).toBe(200);
     const body = (await res.json()) as DashboardBody;
@@ -138,9 +142,10 @@ describe("adminRoute", () => {
   });
 
   it("refuses a staff role, also in the MAD Labs unit", async () => {
+    const personId = "admin-route-staff-person";
     process.env.HUB_CENTRAL_ACCESS_MODE = "enforce";
-    withRole(["hub.use"]);
-    const res = await openDashboard(employee());
+    withRole(personId, ["hub.use"]);
+    const res = await openDashboard(employee(personId));
 
     expect(res.status).toBe(403);
     const body = (await res.json()) as ErrorBody;
