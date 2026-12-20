@@ -21,6 +21,9 @@
     },
   },
   "trustedDependencies": [
+    "@prisma/engines",
+    "prisma",
+    "@prisma/client",
     "mws-central-auth",
   ],
   "packages": {
